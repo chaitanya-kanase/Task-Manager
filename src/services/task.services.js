@@ -22,8 +22,30 @@ const createTask = (taskData) => {
 
 }
 
-const getAllTasks = () => {
-    return [...tasks]
+const getAllTasks = (page, limit) => {
+    const startIndex = (page - 1) * limit;
+    const endIndex = startIndex + limit;
+
+    const totalTasks = tasks.length;
+
+    const totalPages = Math.ceil(totalTasks / limit);
+
+    const paginatedTasks = tasks.slice(startIndex, endIndex);
+
+    const hasNextPage = page < totalPages;
+    const hasPrevPage = page > 1;
+
+    return {
+        tasks:paginatedTasks,
+        pagination: {
+            totalTasks,
+            totalPages,
+            currentPage: page,
+            limit,
+            hasNextPage,
+            hasPrevPage
+        }
+    }
 }
 
 const getTaskById = (taskId) => {
