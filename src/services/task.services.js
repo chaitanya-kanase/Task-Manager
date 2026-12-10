@@ -22,15 +22,36 @@ const createTask = (taskData) => {
 
 }
 
-const getAllTasks = (page, limit) => {
+const getAllTasks = (page, limit, status, search,sortBy,order) => {
+
+    let filteredTasks = [...tasks];
+
+    if(status){
+        filteredTasks = filteredTasks.filter(task=> task.status === status)
+    }
+
+    if(search){
+        const searchLower = search.trim().toLowerCase();
+        filteredTasks = filteredTasks.filter(task => task.title.toLowerCase().includes(searchLower) || task.description.toLowerCase().includes(searchLower));
+    }
+
+    if(sortBy){
+        const sortOrder = order === 'desc' ? -1 : 1;
+        filteredTasks.sort((a, b) => {
+            if (a[sortBy] < b[sortBy]) return -1 * sortOrder;
+            if (a[sortBy] > b[sortBy]) return 1 * sortOrder;
+            return 0;
+        });
+    }
+
     const startIndex = (page - 1) * limit;
     const endIndex = startIndex + limit;
 
-    const totalTasks = tasks.length;
+    const totalTasks = filteredTasks.length;
 
     const totalPages = Math.ceil(totalTasks / limit);
 
-    const paginatedTasks = tasks.slice(startIndex, endIndex);
+    const paginatedTasks = filteredTasks.slice(startIndex, endIndex);
 
     const hasNextPage = page < totalPages;
     const hasPrevPage = page > 1;

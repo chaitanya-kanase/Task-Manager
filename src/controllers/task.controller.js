@@ -14,7 +14,9 @@ const createTaskController = (req, res) => {
 
 const getAllTasksController = (req, res) => {
     const { page, limit } = req.pagination
-    const allTasks = getAllTasks(page, limit)
+    const { status, search, sortBy, order } = req.filters;
+
+    const allTasks = getAllTasks(page, limit, status, search, sortBy, order)
 
     return res.status(200).json(
         new ApiResponse(200, allTasks, "Tasks retrieved successfully")
